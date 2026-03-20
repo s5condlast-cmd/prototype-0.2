@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Quiz Session</title>
+<link rel="stylesheet" href="css/quiz.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Special+Elite&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="scene">
+
+  <div class="page-card" id="pageCard">
+
+    <div class="header-row">
+      <h1 class="quiz-title">Quiz<br>Session</h1>
+      <button class="btn-home-inner" onclick="window.location.href='selection.html'">📌 Home 🏠</button>
+    </div>
+
+    <div id="quizContent">
+      <p class="q-counter" id="qCounter">Question 1 of 5</p>
+      <p class="question-text" id="qText"></p>
+
+      <div class="progress-wrap">
+        <div class="progress-dot"></div>
+        <div class="progress-track"><div class="progress-fill" id="pFill"></div></div>
+        <span class="progress-pct" id="pPct">0%</span>
+      </div>
+
+      <div class="options" id="optionsEl"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+const LETTERS = ['A','B','C','D'];
+let cur = 0, score = 0, done = false, Qs = [], wrongAnswers = [];
+
+window.addEventListener('load', () => {
+  const params = new URLSearchParams(window.location.search);
+  const subjectKey = params.get('subject');
+  
+  const subjectMap = {
+    'Web Systems': 'web',
+    'Mobile Systems': 'mobile',
+    'IA & Security': 'ia',
+    'web': 'web',
+    'mobile': 'mobile',
+    'ia': 'ia'
+  };
+  
+  const subjectId = subjectMap[subjectKey] || 'web';
+  const subject = subjects.find(s => s.id === subjectId) || subjects[0];
+  
+  Qs = subject.questions.map(q => ({
+    q: q.q,
+    opts: q.options,
+    ans: q.correct,
+    desc: q.desc || ""
+  }));
+  
+  loadQ();
+});
+
+function loadQ() {
+  done = false;
+  
+  const existingBox = document.querySelector('.result-box');
+  if (existingBox) existingBox.remove();
+  
+  const optionsEl = document.getElementById('optionsEl');
+  optionsEl.style.display = 'flex';
+  optionsEl.innerHTML = '';
+  
+  document.getElementById('qCounter').textContent = `Question ${cur+1} of ${Qs.length}`;
+  document.getElementById('qText').textContent = Qs[cur].q;
+
+  const pct = Math.round((cur / Qs.length) * 100);
+  document.getElementById('pFill').style.width = pct + '%';
+  document.getElementById('pPct').textContent = pct + '%';
+
+  Qs[cur].opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.style.animationDelay = (.2 + i * .08) + 's';
+    btn.innerHTML = `<span class="option-letter">${LETTERS[i]}</span><span class="option-text">${opt}</span>`;
+    btn.addEventListener('click', () => pick(btn, i));
+    optionsEl.appendChild(btn);
+  });
+}
+
+function pick(btn, idx) {
+  if (done) return;
+  done = true;
+
+  const q = Qs[cur];
+  const optionsEl = document.getElementById('optionsEl');
+
+  const pct = Math.round(((cur + 1) / Qs.length) * 100);
+  document.getElementById('pFill').style.width = pct + '%';
+  document.getElementById('pPct').textContent = pct + '%';
+
+  optionsEl.style.display = 'none';
+
+  if (idx === q.ans) {
+    score++;
+    showResultBox(true, 'Correct!', LETTERS[q.ans], q.opts[q.ans], q.desc);
+    setTimeout(() => nextQ(), 2500);
+  } else {
+    wrongAnswers.push({ q: q.q, correct: q.opts[q.ans], desc: q.desc });
+    showResultBox(false, 'Wrong!', LETTERS[q.ans], q.opts[q.ans], q.desc);
+    setTimeout(() => nextQ(), 3000);
+  }
+}
+
+function showResultBox(isCorrect, message, letter, answer, desc) {
+  const questionText = document.getElementById('qText');
+  
+  const resultBox = document.createElement('div');
+  resultBox.className = `result-box ${isCorrect ? 'result-correct' : 'result-wrong'}`;
+  resultBox.innerHTML = `
+    <div class="result-icon">${isCorrect ? '✓' : '✗'}</div>
+    <p class="result-message">${message}</p>
+    <p class="result-answer">${letter}. ${answer}</p>
+    ${desc ? `<p class="result-desc">${desc}</p>` : ''}
+  `;
+  
+  questionText.insertAdjacentElement('afterend', resultBox);
+}
+
+function nextQ() {
+  cur++;
+  if (cur >= Qs.length) {
+    showResults();
+  } else {
+    loadQ();
+  }
+}
+
+function showResults() {
+  const pct = Math.round((score / Qs.length) * 100);
+  const msg = score === Qs.length ? "Perfect score! 🌟"
+            : score >= 4 ? "Almost there! 🎉"
+            : score >= 3 ? "Great job! 🦋"
+            : "Keep practicing! 💪";
+
+  let wrongHTML = '';
+  wrongAnswers.forEach((w, i) => {
+    wrongHTML += `
+      <div class="wrong-item">
+        <p class="wrong-q">${i+1}. ${w.q}</p>
+        <p class="wrong-correct">✓ ${w.correct}</p>
+        ${w.desc ? `<p class="wrong-desc">📝 ${w.desc}</p>` : ''}
+      </div>
+    `;
+  });
+
+  document.getElementById('quizContent').innerHTML = `
+    <div style="text-align:center;padding:.4rem 0 .8rem">
+      <p style="font-family:var(--cursive);font-size:1rem;color:#9A8A76;margin-bottom:.2rem">Quiz Complete!</p>
+      <h1 style="font-family:var(--type);font-size:2.3rem;color:var(--coral);margin-bottom:1rem">Results</h1>
+      <div style="background:var(--dark);border-radius:10px;padding:1.2rem 1rem;margin-bottom:1rem">
+        <div style="font-family:var(--type);font-size:3rem;color:#F2EBD9;line-height:1">${score} / ${Qs.length}</div>
+        <div style="height:6px;background:#3A2E22;border-radius:99px;margin:.7rem 0;overflow:hidden">
+          <div style="height:100%;width:${pct}%;background:var(--coral);border-radius:99px"></div>
+        </div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:#9A8A76">${pct}%</div>
+      </div>
+      <p style="font-family:var(--cursive);font-size:1.3rem;color:var(--coral);margin-bottom:1rem">${msg}</p>
+      
+      ${wrongAnswers.length > 0 ? `
+        <div class="wrong-review">
+          <h3 style="font-family:var(--type);font-size:1.1rem;color:#3A2E22;margin-bottom:.8rem">Review These:</h3>
+          ${wrongHTML}
+        </div>
+      ` : ''}
+      
+      <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
+        <button onclick="location.reload()" style="background:var(--yellow);border:none;border-radius:6px;padding:.65rem 1.2rem;font-family:var(--cursive);font-size:1.1rem;font-weight:700;color:#3A2E10;cursor:pointer;box-shadow:3px 3px 0 var(--yellow-shadow);">📌 Try Again</button>
+        <button onclick="window.location.href='selection.html'" style="background:var(--cream);border:1.5px solid #C8B89A;border-radius:6px;padding:.65rem 1.2rem;font-family:var(--cursive);font-size:1.1rem;font-weight:700;color:#3A2E22;cursor:pointer;box-shadow:2px 2px 0 #C8B89A;">🏠 Home</button>
+      </div>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Selection of Handouts</title>
+  <link rel="stylesheet" href="css/selection.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Special+Elite&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="page-card">
+
+  <h1 class="page-title">Selection of Handouts</h1>
+  <p class="page-sub">Select the handout you want to study</p>
+  <div class="divider"></div>
+
+  <!-- ROW 1 -->
+  <div class="row">
+    <div class="subject-card card-dark">
+      <h3>Web Systems and Technologies</h3>
+      <p>Design &amp; build modern web apps and sites.</p>
+    </div>
+    <button class="btn-start btn-dark" onclick="pick(this,'Web Systems')">Start</button>
+  </div>
+
+  <!-- ROW 2 -->
+  <div class="row">
+    <div class="subject-card card-light">
+      <h3>Mobile Systems and Technologies</h3>
+      <p>Develop apps for iOS, Android &amp; beyond.</p>
+    </div>
+    <button class="btn-start btn-light" onclick="pick(this,'Mobile Systems')">Start</button>
+  </div>
+
+  <!-- ROW 3 -->
+  <div class="row">
+    <div class="subject-card card-muted">
+      <h3>Information Assurance &amp; Security</h3>
+      <p>Protect data, systems &amp; digital identities.</p>
+    </div>
+    <button class="btn-start btn-muted" onclick="pick(this,'IA &amp; Security')">Start</button>
+  </div>
+
+  <p class="footer-text">Choose a subject to begin your quiz · Good luck! 🦋</p>
+</div>
+
+<script>
+  function pick(btn, label) {
+    document.querySelectorAll('.btn-start').forEach(b => {
+      b.textContent = 'Start';
+      b.style.background = '';
+      b.style.color = '';
+    });
+    btn.textContent = '✓ ' + label;
+    btn.style.background = '#C0392B';
+    btn.style.color = '#F2EBD9';
+
+    setTimeout(() => {
+      window.location.href = `method.html?subject=${encodeURIComponent(label)}`;
+    }, 400);
+  }
+</script>
+
+</body>
+</html>

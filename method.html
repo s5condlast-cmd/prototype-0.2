@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Select Method – IT601M</title>
+<link rel="stylesheet" href="css/method.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Special+Elite&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="card-wrapper">
+
+  <!-- sticky notes -->
+  <div class="sticky sticky-top-right">Thoroughly<br>explanation</div>
+  <div class="sticky sticky-mid-left">Multiple<br>Question</div>
+  <div class="sticky sticky-bot-right">Flash<br>Cards</div>
+
+  <!-- red arrow -->
+  <div class="arrow-left"></div>
+
+  <div class="main-card">
+    <p class="now-studying" id="nowStudying">Now studying</p>
+    <h1 class="title">Select Method</h1>
+
+    <!-- Learn -->
+    <div class="method-card card-learn" onclick="ripple(event,this)">
+      <h2>Learn</h2>
+      <ul>
+        <li>Topic Overview</li>
+        <li>Key Terms</li>
+        <li>Examples</li>
+      </ul>
+    </div>
+
+    <!-- Flashcards -->
+    <div class="method-card card-flash" onclick="ripple(event,this)">
+      <h2>Flashcards</h2>
+      <ul>
+        <li>Flip to review</li>
+        <li>Term / Definition</li>
+      </ul>
+    </div>
+
+    <!-- Quiz -->
+    <div class="method-card card-quiz" onclick="goToQuiz()">
+      <h2>Quiz</h2>
+      <ul>
+        <li>Multiple choice</li>
+        <li>Score &amp; Feedback</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      <span>✦</span> Tap a card to begin your session <span>✦</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function ripple(e, el) {
+  const r = document.createElement('span');
+  r.classList.add('ripple');
+  const rect = el.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  r.style.width = r.style.height = size + 'px';
+  r.style.left = (e.clientX - rect.left - size/2) + 'px';
+  r.style.top  = (e.clientY - rect.top  - size/2) + 'px';
+  el.appendChild(r);
+  setTimeout(() => r.remove(), 600);
+}
+
+function getSubject() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('subject') || 'web';
+}
+
+function goToQuiz() {
+  const subject = getSubject();
+  window.location.href = `quiz.html?subject=${encodeURIComponent(subject)}`;
+}
+
+window.addEventListener('load', () => {
+  const params = new URLSearchParams(window.location.search);
+  const subject = params.get('subject');
+  const nowStudying = document.getElementById('nowStudying');
+  
+  const subjectMap = {
+    'Web Systems': 'Web Systems',
+    'Mobile Systems': 'Mobile Systems',
+    'IA & Security': 'Info Assurance',
+    'web': 'Web Systems',
+    'mobile': 'Mobile Systems',
+    'ia': 'Info Assurance'
+  };
+  
+  if (subject && nowStudying) {
+    const subjectName = subjectMap[subject] || subject;
+    nowStudying.textContent = `Now studying: ${subjectName}`;
+  }
+});
+</script>
+
+</body>
+</html>

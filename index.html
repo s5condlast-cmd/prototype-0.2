@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/style.css">
+  <title>Quiz — IT601M</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Special+Elite&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="page-card">
+    <span class="deco">🦋</span>
+    <span class="deco">✦</span>
+
+    <div class="header">
+      <h1 class="title">QUIZ —<br><span>IT601M</span></h1>
+      <p class="subtitle">Inform me for further improvements.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="main-row">
+      <button class="btn-start" onclick="handleStart()">Start</button>
+
+      <div class="card-stack" id="stack" title="Tap to peek!">
+        <div class="stack-card black" onclick="openCard(0)">
+          <h3>Web Systems<br>and Technologies</h3>
+          <p>Focuses on the development, design, and maintenance of websites and web applications using tools, frameworks, and programming languages to create functional and user-friendly online experiences.</p>
+        </div>
+        <div class="stack-card gray" onclick="openCard(1)">
+          <h3>Information Assurance<br>&amp; Security</h3>
+          <p>Deals with protecting information and systems from threats by ensuring data confidentiality, integrity, and availability through security practices, policies, and technologies.</p>
+        </div>
+        <div class="stack-card white" onclick="openCard(2)">
+          <h3>Mobile Systems<br>and Technologies</h3>
+          <p>Covers the design and development of applications for mobile devices, including smartphones and tablets, using mobile platforms, tools, and technologies to deliver efficient solutions.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-text">Tap a card to learn about each subject · Good luck! 🎮</p>
+  </div>
+
+  <!-- Overlay for detailed card view -->
+  <div class="overlay" id="overlay">
+    <div class="step-label" id="stepLabel">Subject 1 of 3</div>
+
+    <div class="card-stage" id="cardStage"></div>
+
+    <div class="dots" id="dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <div class="tap-hint">tap card to continue &nbsp;·&nbsp; esc to close</div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

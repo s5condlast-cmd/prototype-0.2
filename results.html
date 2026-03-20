@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Complete!</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/results.css">
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="page-wrapper">
+  <div class="frame">
+    <h1 class="quiz-title">Quiz Complete!</h1>
+
+    <div class="score-card">
+      <div class="score-display">
+        <span class="score-num" id="score-display">0/0</span>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-fill" id="score-bar"></div>
+      </div>
+    </div>
+
+    <p class="result-message" id="result-msg">
+      Try Again! You can do better! <span class="emoji">🦋</span>
+    </p>
+
+    <div class="wrong-section" id="wrong-section">
+      <!-- Wrong answers injected here -->
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-sticky" id="btn-retry" onclick="retryQuiz()">Try again</button>
+      <button class="btn-sticky" id="btn-home" onclick="location.replace('selection.html')">Home</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/results.js"></script>
+</body>
+</html>
